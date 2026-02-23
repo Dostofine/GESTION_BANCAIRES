@@ -18,8 +18,8 @@ int NombreTotalComptes(){
 unsigned int SoldeTotal(int N_Total_comptes){
     compte comp;
     char filename[150];
-    unsigned int solde_total=0;
     unsigned long temp=counter;
+    unsigned int solde_total=0;
     for(int i=0;i<N_Total_comptes;i++){
             sprintf(filename, "data/users_accs/%012lu.dat",temp);
             FILE *file = fopen(filename, "rb");

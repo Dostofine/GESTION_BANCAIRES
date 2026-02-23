@@ -1,11 +1,26 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
 #include "colores.h"
 #include "menu_creer_connecter.h"
 #include "creer_acc.h"
 #include "text_styles.h"
 #include "status.h"
 #include "clear.h"
+int verifier_choice() {
+    char buffer[20];
+    while (1) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        printf(STYLE_BOLD GREEN "    >Saisir un nombre valide :  " RESET);
+        fgets(buffer, sizeof(buffer), stdin);
+        buffer[strcspn(buffer, "\n")] = '\0';
+        if (strlen(buffer) == 1 && isdigit(buffer[0]))
+            return atoi(buffer);
+        printf(RED "    ✗Choix incorrect. Sélectionnez une option valide.\n" RESET);
+    }
+}
 void FaireDepot(unsigned long ID){
     float montant;
     char filename[150];
@@ -44,17 +59,20 @@ void FaireRetrait(unsigned long ID){
 }
 void Supprimer(unsigned long ID){
     char filename[100];
-    long long counter;
+    unsigned long counter;
     sprintf(filename, "data/users_accs/%012lu.dat", ID);
     if (remove(filename) == 0) {
+        FILE *file = fopen("data/program_data/counter.dat", "rb");
+        fread(&counter, sizeof(unsigned long), 1, file);
+        fclose(file);
         counter--;
         FILE *update = fopen("data/program_data/counter.dat", "wb");
-        fwrite(&counter, sizeof(long long), 1, update);
+        fwrite(&counter,sizeof(unsigned long), 1, update);
         fclose(update);
         MenuPourCreerOuConnecter();
     } else {
         clear();
-        printf("Erreur suppression!\n");
+        printf(RED "Erreur suppression!\n" RESET);
     }
 }
 void Consulter(unsigned long ID){
@@ -74,7 +92,6 @@ void CompteMenu(unsigned long ID,int PIN){
         StatistiquesGenerales();
     }
     fclose(file);
-    int user_choice;
     printf("\n\n");
     printf(
         GREEN "       ╔══════════════════════════════════════════════╗\n" RESET
@@ -87,9 +104,7 @@ void CompteMenu(unsigned long ID,int PIN){
         YELLOW"       ║ 5) Supprimer un compte                       ║\n" RESET
         GREEN "       ╚══════════════════════════════════════════════╝\n" RESET
     );
-    printf(">Saisir un nombre valide : ");
-    scanf("%d",&user_choice);
-    switch (user_choice)
+    switch (verifier_choice())
     {
     case 1:
         FaireDepot(ID);
@@ -111,7 +126,7 @@ void CompteMenu(unsigned long ID,int PIN){
         goto start;
         break;
     default:
-        printf("Choix incorrect. Sélectionnez une option valide.\n");
+        goto start;
         break;
     }
 }
