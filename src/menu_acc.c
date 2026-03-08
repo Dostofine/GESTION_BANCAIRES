@@ -8,50 +8,80 @@
 #include "text_styles.h"
 #include "status.h"
 #include "clear.h"
+#include <stdbool.h>
 int verifier_choice() {
     char buffer[20];
     while (1) {
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF);
         printf(STYLE_BOLD GREEN "    >Saisir un nombre valide :  " RESET);
+        while(getchar() != '\n');
         fgets(buffer, sizeof(buffer), stdin);
         buffer[strcspn(buffer, "\n")] = '\0';
         if (strlen(buffer) == 1 && isdigit(buffer[0]))
             return atoi(buffer);
-        printf(RED "    ✗Choix incorrect. Sélectionnez une option valide.\n" RESET);
+        printf(RED "\n\n    ✗Choix incorrect. Sélectionnez une option valide.\n\n" RESET);
     }
 }
 void FaireDepot(unsigned long ID){
-    float montant;
+    unsigned int  montant;
     char filename[150];
     compte comp;
     sprintf(filename, "data/users_accs/%012lu.dat",ID);
     FILE *file = fopen(filename, "rb");
     fread(&comp, sizeof(compte), 1, file);
     fclose(file);
-    do{
-        printf("Entrer le montant: ");
-        scanf("%f",&montant);
-    }while(montant<=0);
-    comp.SOLD+=montant;
+    bool verifier_le_montant;
+    char buffer1[20];
+    while(1){
+        verifier_le_montant=true;
+        printf(STYLE_BLINK GREEN "\n  >Entrer le montant: "RESET);
+        fgets(buffer1, sizeof(buffer1), stdin);
+        for(int i=0;i<strlen((buffer1)-1);i++){
+            if(!(buffer1[i]>='0' || buffer1[i]<='9')){
+                verifier_le_montant=false;
+            }
+        }
+        if(verifier_le_montant)
+        {
+            montant=atoi(buffer1);
+            if(montant>0){
+                comp.SOLD+=montant;
+                break;
+            }
+        }
+    }
     file = fopen(filename, "wb");
     fwrite(&comp, sizeof(compte), 1, file);
     fclose(file);
     clear();
 }
 void FaireRetrait(unsigned long ID){
-    float montant;
+    bool verifier_le_montant;
+    unsigned int montant;
     char filename[150];
     compte comp;
     sprintf(filename, "data/users_accs/%012lu.dat",ID);
     FILE *file = fopen(filename, "rb");
     fread(&comp, sizeof(compte), 1, file);
     fclose(file);
-    do{
-        printf("Entrer le montant: ");
-        scanf("%f", &montant);
-    }while(montant <= 0 || montant > comp.SOLD);
-    comp.SOLD-=montant;
+    char buffer[20];
+    while(1){
+        verifier_le_montant=true;
+        printf(STYLE_BLINK GREEN "\n  >Entrer le montant: "RESET);
+        fgets(buffer, sizeof(buffer), stdin);
+        for(int i=0;i<strlen(buffer-1);i++){
+            if(!(buffer[i]>='0' || buffer[i]<='9')){
+                verifier_le_montant=false;
+            }
+        }
+        if(verifier_le_montant)
+        {
+            montant=atoi(buffer);
+            if(montant<=comp.SOLD){
+                comp.SOLD-=montant;
+                break;
+            }
+        }
+    }
     file = fopen(filename, "wb");
     fwrite(&comp, sizeof(compte), 1, file);
     fclose(file);
@@ -83,7 +113,7 @@ void Consulter(unsigned long ID){
     fread(&comp, sizeof(compte), 1, file);
     fclose(file);
     clear();
-    printf("Votre solde est %lu .",comp.SOLD);
+    printf(STYLE_BOLD  "\n Votre solde est %lu ." STYLE_RESET RESET,comp.SOLD);
 }
 void CompteMenu(unsigned long ID,int PIN){
     start:

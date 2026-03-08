@@ -1,9 +1,9 @@
 #include <stdio.h>
+#include <limits.h>
 #include "colores.h"
 #include "text_styles.h"
 #include "creer_acc.h"
 #include "status.h"
-#include <limits.h>
 unsigned long counter;
 unsigned int solde_maximum=0,solde_minimum=UINT_MAX;
 unsigned long ID_solde_maximum,ID_solde_minimum;

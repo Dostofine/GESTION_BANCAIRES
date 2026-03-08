@@ -16,12 +16,13 @@ char validate_input()
         int len=strlen(input);
         if(len==1)
             return toupper(input[0]);
-        else
+        else{
+            clear();
             MenuPourCreerOuConnecter();
+        }
     }
 }
 void MenuPourCreerOuConnecter(){
-    clear();
     printf(
         GREEN  "       ╔══════════════════════════════════════════════╗\n" RESET
         GREEN  "       ║           GESTION BANCAIRE                   ║\n" RESET
@@ -42,9 +43,12 @@ void MenuPourCreerOuConnecter(){
         ConnecterCompte();
         break; 
     case 'Q':
+        clear();
+        printf(STYLE_BOLD RED "bye!\n" RESET);
         exit(0);
         break;
     default:
+        clear();
         MenuPourCreerOuConnecter();
         break;
     }

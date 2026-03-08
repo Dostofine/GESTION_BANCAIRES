@@ -55,8 +55,6 @@ compte CreerNouveauCompte(){
     fclose(update);
     //print the connection infos to the user 
     printf(STYLE_BOLD YELLOW"\n> Appuyez sur une touche pour continuer... " RESET);
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
     getchar(); 
     clear();
     printf(GREEN "votre connetion infos :\n ID:%012lu \n PIN:%u\n" RESET ,comp.ID,comp.PIN);

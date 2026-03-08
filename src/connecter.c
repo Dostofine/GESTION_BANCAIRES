@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include "menu_creer_connecter.h"
 #include "creer_acc.h"
 #include "menu_acc.h"
 #include "text_styles.h"
@@ -47,12 +48,13 @@ void ConnecterCompte(){
     while(chances!=0){
         printf("Il vous reste %d chances.\n",chances);
         printf(GREEN "Entrer votre compte PIN: " RESET);
-        scanf("%d",&user_PIN);
+        scanf("%d", &user_PIN);
         verifier_user_PIN=VerifierPIN(user_ID,user_PIN);
         if(verifier_user_PIN==1){
             chances=1;
             CompteMenu(user_ID,user_PIN);
         }
         chances--;
+        MenuPourCreerOuConnecter();
     }
 }
